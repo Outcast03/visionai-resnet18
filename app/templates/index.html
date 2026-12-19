@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VisionAI — классификация изображений</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1 id="heading">Загрузите фотографию</h1>
+        <form id="upload" aria-labelledby="heading">
+            <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <img id="preview" alt="Выбранная фотография" hidden>
+            <section id="results" aria-live="polite"></section>
+            <p id="error" role="alert"></p>
+            <div class="controls">
+                <button id="choose" type="button" aria-label="Выбрать фотографию" title="Выбрать фотографию">
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M10 5v10M5 10h10"/>
+                    </svg>
+                </button>
+                <button id="send" type="submit" aria-label="Распознать" title="Распознать">
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/>
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

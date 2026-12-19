@@ -1,0 +1,142 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: #1d1e22;
+    background: #f7f8fa;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    width: min(768px, 92%);
+    margin: clamp(36px, 7vh, 68px) auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: clamp(20px, 5vw, 44px);
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0 auto 28px;
+    width: 82%;
+    transform: scaleX(1.2);
+}
+
+form {
+    background: white;
+    padding: 14px;
+    border-radius: 24px;
+    min-height: 187px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 18px #13192303;
+}
+
+form.dragging {
+    outline: 2px dashed #85888f;
+}
+
+.controls {
+    margin-top: auto;
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    border: 0;
+    border-radius: 50%;
+    background: #eff0f3;
+    color: inherit;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+#send {
+    background: #1d1e22;
+    color: white;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+button:enabled:hover {
+    outline: 2px solid #dcdde1;
+}
+
+svg {
+    width: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#preview {
+    width: 100%;
+    max-height: 42vh;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+#error {
+    color: #a42626;
+    margin: 16px 6px 0;
+}
+
+#error:empty {
+    display: none;
+}
+
+.result {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    font-size: clamp(16px, 2.6vw, 22px);
+    color: #71737a;
+    margin: 16px 5px;
+    overflow-wrap: anywhere;
+}
+
+.result strong {
+    white-space: nowrap;
+    font-weight: inherit;
+    font-variant-numeric: tabular-nums;
+}
+
+.result:first-child {
+    color: #1d1e22;
+    font-size: clamp(20px, 3.8vw, 32px);
+    font-weight: bold;
+    margin-top: 24px;
+}
+
+.meter {
+    background: #eff0f3;
+    margin: 0 5px 22px;
+}
+
+.meter div {
+    height: 4px;
+    background: #1d1e22;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        width: 94%;
+        transform: scaleX(1.05);
+        margin-bottom: 20px;
+    }
+
+    form {
+        padding: 12px;
+    }
+}
