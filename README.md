@@ -43,6 +43,18 @@ POST /api/predict принимает multipart/form-data с полем file.
 
 Для проверки API на Ubuntu используется Python 3.12 и зависимости из `requirements-test.txt`. Тесты проверяют обработку файлов, ответы сервера и словарь классов. Веса модели и PyTorch для этих тестов не нужны.
 
+## Развёртывание в Amvera
+
+При отправке изменений в main после тестов GitHub Actions собирает Docker-образ с процессорной версией PyTorch и весами ResNet-18. Скрипт `tests/check_container.py` отправляет тестовое изображение запущенному серверу и проверяет формат и порядок пяти прогнозов. Точность распознавания этот тест не измеряет.
+
+Для подключения нужен проект Amvera с пустым Git-репозиторием. Порт приложения 8080 указан в `amvera.yml`. В профиле Amvera добавьте открытый ключ для развёртывания. В GitHub откройте Settings → Secrets and variables → Actions и задайте параметры в таком порядке:
+
+1. В Secrets добавьте `AMVERA_SSH_KEY` — приватную часть отдельного SSH-ключа для развёртывания.
+2. В Variables добавьте `AMVERA_KNOWN_HOSTS` — строку known_hosts для Git-сервера региона. Сверьте [отпечаток ключа сервера](https://docs.amvera.ru/common_questions/ssh_connection.html).
+3. В Variables добавьте `AMVERA_GIT_URL` — SSH-адрес из вкладки «Репозиторий» в Amvera. Без этой переменной публикация пропускается.
+
+После успешной проверки контейнера GitHub отправит коммит в [ветку master на Amvera](https://docs.amvera.ru/applications/git/secondary-origin.html). Сборку и запуск на стороне Amvera нужно проверять отдельно. Для этой схемы прямой вебхук из main не требуется.
+
 ## Как работает приложение
 
 1. В `app/main.py` функция `create_app` получает функцию распознавания `classify_image`.
